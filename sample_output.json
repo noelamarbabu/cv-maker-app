@@ -1,0 +1,187 @@
+{
+  "analysis": {
+    "ats_score": 72,
+    "score_reasoning": "CV demonstrates strong technical foundation with 8+ years of experience in data engineering. However, missing critical keywords like 'Kafka', 'Kubernetes', and 'Snowflake' that appear in the JD. Existing skills align well with cloud platforms (AWS, Azure) and Python/SQL competencies.",
+    "keywords": {
+      "matched_green": [
+        "Python",
+        "SQL",
+        "AWS",
+        "Azure",
+        "ETL",
+        "Data Pipeline",
+        "Apache Spark",
+        "Big Data",
+        "Data Warehouse",
+        "PostgreSQL",
+        "Data Modeling",
+        "CI/CD",
+        "Git"
+      ],
+      "missing_red": [
+        "Apache Kafka",
+        "Kubernetes",
+        "Snowflake",
+        "Docker",
+        "Terraform",
+        "Data Lake",
+        "Real-time Streaming",
+        "Airflow"
+      ],
+      "irrelevant_blue": [
+        "Java",
+        "C++",
+        "Tableau",
+        "Machine Learning",
+        "TensorFlow"
+      ]
+    }
+  },
+  "profile": {
+    "name": "John Doe",
+    "contact_info": "(555) 123-4567 | john.doe@email.com | linkedin.com/in/johndoe | San Francisco, CA",
+    "summary": {
+      "original": "Experienced data engineer with expertise in building scalable data pipelines and analytics platforms. Skilled in Python, SQL, and cloud technologies.",
+      "optimized": "Results-driven Senior Data Engineer with 8+ years of expertise in architecting enterprise-scale data pipelines, real-time streaming solutions, and cloud-based data platforms. Proven track record in leveraging Python, Apache Spark, Kafka, and Kubernetes to deliver high-performance ETL workflows and data lake architectures on AWS and Azure. Expert in implementing CI/CD practices, infrastructure-as-code (Terraform), and orchestration tools (Airflow) to drive data-driven decision making for Fortune 500 companies."
+    }
+  },
+  "technical_skills": {
+    "original": [
+      "Python",
+      "SQL",
+      "Java",
+      "AWS",
+      "Azure",
+      "Apache Spark",
+      "ETL",
+      "PostgreSQL",
+      "Git",
+      "Tableau"
+    ],
+    "optimized": [
+      "Python",
+      "SQL",
+      "Apache Kafka",
+      "Kubernetes",
+      "Docker",
+      "AWS (S3, EMR, Redshift, Lambda)",
+      "Azure (Data Factory, Databricks, Synapse)",
+      "Apache Spark",
+      "Airflow",
+      "Terraform",
+      "Snowflake",
+      "PostgreSQL",
+      "ETL/ELT Pipelines",
+      "Data Lake Architecture",
+      "CI/CD (Jenkins, GitLab)",
+      "Git",
+      "Real-time Streaming"
+    ]
+  },
+  "work_experience": [
+    {
+      "company": "TechCorp Inc.",
+      "role": "Senior Data Engineer",
+      "dates": "Jan 2020 - Present",
+      "bullets": [
+        {
+          "id": "bullet_1",
+          "original": "Built data pipelines to process customer data",
+          "optimized": "Engineered scalable ETL pipelines using Apache Spark and Python to process 500M+ customer records daily, reducing data processing time by 60% through optimized partitioning strategies",
+          "is_new_suggestion": false,
+          "change_reason": "Added quantitative metrics and replaced weak verb 'built' with power verb 'engineered'. Integrated JD keyword 'Apache Spark'."
+        },
+        {
+          "id": "bullet_2",
+          "original": "Worked with cloud platforms for data storage",
+          "optimized": "Architected multi-region data lake infrastructure on AWS S3 with Terraform, implementing lifecycle policies and encryption standards that ensured 99.99% data availability while reducing storage costs by 35%",
+          "is_new_suggestion": false,
+          "change_reason": "Replaced vague 'worked with' with specific action 'architected'. Added JD keywords 'data lake', 'Terraform', and specific AWS service (S3)."
+        },
+        {
+          "id": "bullet_3",
+          "original": null,
+          "optimized": "Deployed event-driven streaming architecture using Apache Kafka and Kubernetes to process real-time transaction data at 50K events/second, enabling instant fraud detection capabilities",
+          "is_new_suggestion": true,
+          "change_reason": "JD requires Kafka and Kubernetes expertise. Suggested adding this if candidate has worked with streaming/microservices. VERIFY TRUTHFULNESS before including."
+        },
+        {
+          "id": "bullet_4",
+          "original": "Managed database operations",
+          "optimized": "Orchestrated automated data workflows using Apache Airflow, managing 200+ DAGs for ETL processes across Snowflake, PostgreSQL, and Redshift environments with 99.9% SLA compliance",
+          "is_new_suggestion": false,
+          "change_reason": "Replaced generic 'managed' with 'orchestrated'. Added JD keywords 'Airflow' and 'Snowflake'. Included metrics for impact."
+        },
+        {
+          "id": "bullet_5",
+          "original": null,
+          "optimized": "Containerized data processing applications using Docker and deployed microservices on Kubernetes clusters, improving deployment frequency from monthly to daily releases",
+          "is_new_suggestion": true,
+          "change_reason": "JD emphasizes containerization and Kubernetes. Add this only if candidate has DevOps/container experience. VERIFY TRUTHFULNESS."
+        }
+      ]
+    },
+    {
+      "company": "DataSolutions LLC",
+      "role": "Data Engineer",
+      "dates": "Jun 2017 - Dec 2019",
+      "bullets": [
+        {
+          "id": "bullet_6",
+          "original": "Developed ETL processes for business analytics",
+          "optimized": "Designed and implemented Azure Data Factory pipelines integrating data from 15+ heterogeneous sources into Azure Synapse Analytics, powering executive dashboards serving 500+ business users",
+          "is_new_suggestion": false,
+          "change_reason": "Added specific Azure services (Data Factory, Synapse) from JD. Included scale metrics and business impact."
+        },
+        {
+          "id": "bullet_7",
+          "original": "Improved data quality",
+          "optimized": "Established data quality framework with automated validation rules and monitoring, reducing data anomalies by 75% and improving downstream analytics accuracy",
+          "is_new_suggestion": false,
+          "change_reason": "Added specific methodology and quantitative improvement. Emphasized impact on analytics."
+        },
+        {
+          "id": "bullet_8",
+          "original": "Collaborated with data scientists on ML projects",
+          "optimized": "Engineered feature engineering pipelines in PySpark to support machine learning model training, reducing feature preparation time from days to hours",
+          "is_new_suggestion": false,
+          "change_reason": "Made contribution more specific and technical. Added efficiency metric."
+        }
+      ]
+    },
+    {
+      "company": "StartupXYZ",
+      "role": "Junior Data Engineer",
+      "dates": "Jan 2016 - May 2017",
+      "bullets": [
+        {
+          "id": "bullet_9",
+          "original": "Created SQL queries for reporting",
+          "optimized": "Developed complex SQL queries and stored procedures for PostgreSQL databases, optimizing query performance by implementing indexing strategies that reduced report generation time by 80%",
+          "is_new_suggestion": false,
+          "change_reason": "Elevated basic task with optimization focus and metrics. Added technical detail on indexing."
+        },
+        {
+          "id": "bullet_10",
+          "original": "Supported production systems",
+          "optimized": "Maintained production data pipelines with 99.8% uptime, implementing monitoring and alerting systems to proactively identify and resolve data flow issues",
+          "is_new_suggestion": false,
+          "change_reason": "Added reliability metrics and specific responsibilities. Demonstrated proactive approach."
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "details": "Bachelor of Science in Computer Science, State University, 2015"
+    }
+  ],
+  "certifications": [
+    {
+      "details": "AWS Certified Solutions Architect - Associate"
+    },
+    {
+      "details": "Microsoft Certified: Azure Data Engineer Associate"
+    }
+  ]
+}
