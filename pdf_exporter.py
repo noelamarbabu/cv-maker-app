@@ -265,6 +265,28 @@ class PDFExporter:
             spaceAfter=6
         ))
     
+    def _make_contact_links_clickable(self, contact_str: str) -> str:
+        """Convert email and LinkedIn URLs in contact string to clickable links"""
+        import re
+        
+        # Make LinkedIn URLs clickable
+        linkedin_pattern = r'(https?://(?:www\.)?linkedin\.com/in/[^\s|]+)'
+        contact_str = re.sub(
+            linkedin_pattern, 
+            r'<a href="\1" color="blue"><u>\1</u></a>', 
+            contact_str
+        )
+        
+        # Make email addresses clickable
+        email_pattern = r'([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})'
+        contact_str = re.sub(
+            email_pattern, 
+            r'<a href="mailto:\1" color="blue">\1</a>', 
+            contact_str
+        )
+        
+        return contact_str
+    
     def _build_story(self, cv_data: Dict, selected_bullets: Dict[str, List[str]]) -> List:
         """Build the story (content) for the PDF - Classic Data Engineering template"""
         story = []
@@ -280,9 +302,26 @@ class PDFExporter:
         # Line 2: Contact info - Phone | Email | LinkedIn
         if profile.get('contact_info'):
             contact = profile['contact_info']
-            # Make email and LinkedIn clickable if they exist
-            # Format: Phone | Email | LinkedIn
-            story.append(Paragraph(contact, self.styles['ContactInfo']))
+            # Handle structured contact info (dict) or string format
+            if isinstance(contact, dict):
+                contact_parts = []
+                if contact.get('phone'):
+                    contact_parts.append(contact['phone'])
+                if contact.get('email'):
+                    email = contact['email']
+                    contact_parts.append(f'<a href="mailto:{email}" color="blue">{email}</a>')
+                if contact.get('linkedin'):
+                    linkedin = contact['linkedin']
+                    # Extract display name from LinkedIn URL
+                    linkedin_display = linkedin.replace('https://', '').replace('http://', '').replace('www.', '')
+                    contact_parts.append(f'<a href="{linkedin}" color="blue"><u>{linkedin_display}</u></a>')
+                if contact.get('location'):
+                    contact_parts.append(contact['location'])
+                contact_text = ' | '.join(contact_parts)
+            else:
+                # Legacy string format - try to make URLs clickable
+                contact_text = self._make_contact_links_clickable(contact)
+            story.append(Paragraph(contact_text, self.styles['ContactInfo']))
         
         # Line 3: Target Role (if available in summary or as separate field)
         target_role = profile.get('target_role', '')
@@ -514,12 +553,44 @@ class PDFExporter:
 
         # Line 2: Contact info
         if profile.get('contact_info'):
+            contact = profile['contact_info']
             contact_para = doc.add_paragraph()
             contact_para.alignment = WD_ALIGN_PARAGRAPH.CENTER
             contact_para.paragraph_format.space_after = Pt(2)
-            contact_run = contact_para.add_run(profile['contact_info'])
-            contact_run.font.size = Pt(10)
-            contact_run.font.name = 'Times New Roman'
+            
+            # Handle structured contact info (dict) or string format
+            if isinstance(contact, dict):
+                contact_parts = []
+                if contact.get('phone'):
+                    contact_parts.append(('text', contact['phone']))
+                if contact.get('email'):
+                    contact_parts.append(('email', contact['email']))
+                if contact.get('linkedin'):
+                    contact_parts.append(('linkedin', contact['linkedin']))
+                if contact.get('location'):
+                    contact_parts.append(('text', contact['location']))
+                
+                for i, (part_type, part_value) in enumerate(contact_parts):
+                    if i > 0:
+                        sep_run = contact_para.add_run(' | ')
+                        sep_run.font.size = Pt(10)
+                        sep_run.font.name = 'Times New Roman'
+                    
+                    if part_type == 'linkedin':
+                        # Add clickable LinkedIn hyperlink
+                        self._add_hyperlink(contact_para, part_value, part_value.replace('https://', '').replace('http://', '').replace('www.', ''))
+                    elif part_type == 'email':
+                        # Add clickable email hyperlink
+                        self._add_hyperlink(contact_para, f'mailto:{part_value}', part_value)
+                    else:
+                        run = contact_para.add_run(part_value)
+                        run.font.size = Pt(10)
+                        run.font.name = 'Times New Roman'
+            else:
+                # Legacy string format
+                contact_run = contact_para.add_run(contact)
+                contact_run.font.size = Pt(10)
+                contact_run.font.name = 'Times New Roman'
         
         # Line 3: Target Role
         target_role = profile.get('target_role', '')

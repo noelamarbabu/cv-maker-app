@@ -57,7 +57,12 @@ You must follow this structure exactly:
   },
   "profile": {
     "name": "Candidate Name",
-    "contact_info": "Phone | Email | LinkedIn | Location",
+    "contact_info": {
+      "phone": "Phone number or null if not found",
+      "email": "Email address or null if not found",
+      "linkedin": "Full LinkedIn URL (e.g., https://linkedin.com/in/username) or null if not found",
+      "location": "City, State or null if not found"
+    },
     "summary": {
       "original": "The full original summary text...",
       "optimized": "Rewritten summary integrating top 3-5 missing keywords and emphasizing relevant experience..."

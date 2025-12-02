@@ -382,7 +382,23 @@ def render_cv_generator():
     st.markdown("### 👤 Profile")
     profile = result.get('profile', {})
     st.markdown(f"**Name:** {profile.get('name', 'N/A')}")
-    st.markdown(f"**Contact:** {profile.get('contact_info', 'N/A')}")
+    
+    # Format contact info for display
+    contact = profile.get('contact_info', {})
+    if isinstance(contact, dict):
+        contact_parts = []
+        if contact.get('phone'):
+            contact_parts.append(contact['phone'])
+        if contact.get('email'):
+            contact_parts.append(contact['email'])
+        if contact.get('linkedin'):
+            contact_parts.append(f"[LinkedIn]({contact['linkedin']})")
+        if contact.get('location'):
+            contact_parts.append(contact['location'])
+        contact_display = ' | '.join(contact_parts)
+    else:
+        contact_display = contact if contact else 'N/A'
+    st.markdown(f"**Contact:** {contact_display}")
 
     # Summary comparison
     st.markdown("### 📝 Professional Summary")
@@ -484,7 +500,22 @@ def build_optimized_cv_text(analysis_result: Dict, selected_bullets: Dict) -> st
     # Profile
     profile = analysis_result.get('profile', {})
     lines.append(profile.get('name', ''))
-    lines.append(profile.get('contact_info', ''))
+    
+    # Format contact info
+    contact = profile.get('contact_info', {})
+    if isinstance(contact, dict):
+        contact_parts = []
+        if contact.get('phone'):
+            contact_parts.append(contact['phone'])
+        if contact.get('email'):
+            contact_parts.append(contact['email'])
+        if contact.get('linkedin'):
+            contact_parts.append(contact['linkedin'])
+        if contact.get('location'):
+            contact_parts.append(contact['location'])
+        lines.append(' | '.join(contact_parts))
+    else:
+        lines.append(contact if contact else '')
     lines.append('')
     
     # Summary
